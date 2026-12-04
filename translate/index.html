@@ -1,0 +1,106 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#07090f">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<meta name="apple-mobile-web-app-title" content="翻訳">
+<link rel="manifest" href="manifest.json">
+<link rel="apple-touch-icon" href="icons/icon-192.png">
+<link rel="stylesheet" href="style.css">
+<title>翻訳</title>
+</head>
+<body>
+<header>
+  <span class="brand">翻訳</span>
+  <span class="spacer"></span>
+  <span id="engine-badge" class="badge">—</span>
+  <button id="btn-settings" class="icon-btn" aria-label="設定">⚙</button>
+</header>
+
+<main>
+  <section class="card">
+    <div class="lang-row">
+      <select id="src-lang" aria-label="翻訳元の言語"></select>
+      <button id="btn-swap" class="icon-btn" aria-label="言語を入れ替え">⇄</button>
+      <select id="tgt-lang" aria-label="翻訳先の言語"></select>
+    </div>
+
+    <textarea id="src-text" placeholder="翻訳する文章を入力してください" rows="6"></textarea>
+    <div class="tool-row">
+      <button id="btn-mic" class="ghost" aria-label="音声入力">🎤 音声</button>
+      <button id="btn-open-md" class="ghost">📂 .md を開く</button>
+      <input id="file-md" type="file" accept=".md,.txt,text/markdown,text/plain" hidden>
+      <span class="spacer"></span>
+      <button id="btn-clear" class="ghost">消去</button>
+      <span id="char-count" class="dim">0</span>
+    </div>
+
+    <button id="btn-translate" class="primary">翻訳する</button>
+  </section>
+
+  <section class="card" id="result-card" hidden>
+    <div class="result-head">
+      <span id="result-meta" class="dim"></span>
+    </div>
+    <div id="tgt-text" class="result" tabindex="0"></div>
+    <div class="tool-row wrap">
+      <button id="btn-copy" class="ghost">📋 コピー</button>
+      <button id="btn-speak" class="ghost">🔊 読み上げ</button>
+      <button id="btn-obsidian" class="ghost accent">◆ Obsidian に追記</button>
+      <button id="btn-save-md" class="ghost">💾 .md 保存</button>
+    </div>
+  </section>
+
+  <section class="card">
+    <div class="section-head">
+      <h2>履歴</h2>
+      <span class="spacer"></span>
+      <button id="btn-export" class="ghost small">Markdown 書き出し</button>
+      <button id="btn-history-clear" class="ghost small">全削除</button>
+    </div>
+    <ul id="history" class="history"></ul>
+  </section>
+</main>
+
+<dialog id="settings">
+  <form method="dialog">
+    <h2>設定</h2>
+
+    <label>翻訳エンジン
+      <select id="opt-engine">
+        <option value="auto">自動（端末内 → Google → MyMemory）</option>
+        <option value="builtin">端末内 AI（Chrome のみ・オフライン可）</option>
+        <option value="google">Google 翻訳（無料エンドポイント）</option>
+        <option value="mymemory">MyMemory（無料 API）</option>
+      </select>
+    </label>
+
+    <h3>Obsidian 連携</h3>
+    <label>保管庫（Vault）名
+      <input id="opt-vault" type="text" placeholder="例: MyVault" autocomplete="off">
+    </label>
+    <label>追記先ノート（保管庫内のパス）
+      <input id="opt-note" type="text" placeholder="翻訳ログ/{date}" autocomplete="off">
+    </label>
+    <p class="hint">{date} は当日の日付（YYYY-MM-DD）に置き換えます。拡張子 .md は不要です。</p>
+
+    <label class="check"><input id="opt-keep-md" type="checkbox"> Markdown の構造を保持（frontmatter・コードブロックは翻訳しない）</label>
+
+    <label>MyMemory 用メールアドレス（任意）
+      <input id="opt-email" type="email" placeholder="入力すると 1 日の上限が 5,000 → 50,000 文字に増えます" autocomplete="off">
+    </label>
+
+    <div class="dialog-actions">
+      <button value="close" class="primary">閉じる</button>
+    </div>
+  </form>
+</dialog>
+
+<div id="toast" role="status" aria-live="polite"></div>
+
+<script src="app.js"></script>
+</body>
+</html>
